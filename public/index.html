@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Policy Dashboard</h1>
+    <div class="top-actions">
+      <span id="asof" class="muted"></span>
+      <button id="run-alerts" type="button">Run renewal alerts</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="toast" class="toast" role="status" hidden></p>
+
+    <section class="kpis" aria-label="Book of business">
+      <div class="kpi"><span id="k-premium">—</span>Active annual premium</div>
+      <div class="kpi"><span id="k-policies">—</span>Active policies</div>
+      <div class="kpi"><span id="k-clients">—</span>Clients</div>
+      <div class="kpi"><span id="k-renew">—</span>Premium up for renewal (90 days)</div>
+      <div class="kpi"><span id="k-retention">—</span>Retention rate</div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Renewal pipeline</h2>
+        <div id="buckets" class="buckets"></div>
+      </section>
+      <section class="card">
+        <h2>Premium by line</h2>
+        <div id="by-line" class="bars"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Renewals due in the next 90 days</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Expires</th><th>Client</th><th>Policy</th><th>Line</th><th>Carrier</th>
+            <th class="num">Premium</th><th>Days left</th><th></th></tr></thead>
+          <tbody id="renewals"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>All policies</h2>
+        <form id="filters" class="filters" role="search">
+          <label class="sr" for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search client, policy or carrier">
+          <label class="sr" for="line">Line</label>
+          <select id="line" name="line"><option value="">All lines</option></select>
+          <label class="sr" for="status">Status</label>
+          <select id="status" name="status">
+            <option value="">All statuses</option><option>active</option><option>renewed</option>
+            <option>lapsed</option><option>cancelled</option>
+          </select>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Policy</th><th>Client</th><th>Line</th><th>Carrier</th><th class="num">Premium</th>
+            <th>Effective</th><th>Expires</th><th>Status</th></tr></thead>
+          <tbody id="policies"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
